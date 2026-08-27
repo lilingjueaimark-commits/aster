@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>依恋类型自测 · 林空鱼</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep: #0B2E38;
+    --panel: #123F4A;
+    --panel-2: #16505E;
+    --parchment: #F3EFE4;
+    --coral: #E28464;
+    --coral-deep: #C96A4C;
+    --seafoam: #8FC9B4;
+    --line: rgba(243,239,228,0.14);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: radial-gradient(ellipse at 50% -10%, #164A55 0%, var(--deep) 55%, #082129 100%);
+    color: var(--parchment);
+    font-family: "Noto Sans SC", sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+    overflow-x:hidden;
+  }
+  .stage{
+    width:100%;
+    max-width:520px;
+    min-height:100vh;
+    position:relative;
+    padding: 0 0 60px 0;
+  }
+  /* signature: drifting wave lines */
+  .waves{position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.35;}
+  .waves svg{position:absolute; width:140%; left:-20%;}
+  .w1{top:8%; animation: drift 22s linear infinite;}
+  .w2{top:32%; animation: drift 30s linear infinite reverse; opacity:0.6;}
+  .w3{top:68%; animation: drift 26s linear infinite;}
+  .w4{top:90%; animation: drift 34s linear infinite reverse; opacity:0.5;}
+  @keyframes drift{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-12%);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .w1,.w2,.w3,.w4{animation:none;}
+  }
+
+  .content{position:relative; z-index:1; padding: 44px 28px 0;}
+
+  .eyebrow{
+    font-size:12px; letter-spacing:0.28em; color:var(--seafoam);
+    text-transform:uppercase; margin-bottom:14px; font-weight:500;
+  }
+  h1{
+    font-family:"Noto Serif SC", serif; font-weight:700;
+    font-size:30px; line-height:1.35; margin:0 0 12px;
+    color:var(--parchment);
+  }
+  .sub{font-size:14.5px; line-height:1.8; color:rgba(243,239,228,0.72); margin-bottom:30px;}
+
+  .fish{font-size:34px; display:inline-block; margin-bottom:8px;}
+
+  /* progress: a fish swimming along a wave line */
+  .progress-wrap{margin: 6px 0 34px; position:relative; height:34px;}
+  .progress-track{
+    position:absolute; top:16px; left:0; right:0; height:2px;
+    background: var(--line);
+  }
+  .progress-fill{
+    position:absolute; top:16px; left:0; height:2px;
+    background: var(--coral); transition: width .45s ease;
+  }
+  .progress-fish{
+    position:absolute; top:0; transform:translateX(-50%);
+    font-size:20px; transition:left .45s ease;
+  }
+  .progress-label{
+    position:absolute; right:0; top:-2px; font-size:12px; color:rgba(243,239,228,0.55); letter-spacing:0.05em;
+  }
+
+  .card{
+    background: linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:30px 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+  }
+
+  .q-index{font-size:12px; color:var(--seafoam); letter-spacing:0.18em; margin-bottom:10px; font-weight:500;}
+  .q-text{font-family:"Noto Serif SC", serif; font-size:19px; line-height:1.6; margin:0 0 22px; font-weight:600;}
+
+  .options{display:flex; flex-direction:column; gap:10px;}
+  .opt{
+    background: rgba(243,239,228,0.04);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px 16px;
+    font-size:14.5px; line-height:1.55;
+    color: var(--parchment);
+    cursor:pointer;
+    text-align:left;
+    transition: all .18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .opt:hover, .opt:active{
+    background: rgba(226,132,100,0.14);
+    border-color: rgba(226,132,100,0.5);
+    transform: translateY(-1px);
+  }
+  .opt:focus-visible{
+    outline: 2px solid var(--coral);
+    outline-offset:2px;
+  }
+
+  .nav-row{display:flex; justify-content:space-between; align-items:center; margin-top:22px;}
+  .back-link{
+    font-size:13px; color:rgba(243,239,228,0.5); background:none; border:none;
+    cursor:pointer; padding:6px 0; font-family:inherit;
+  }
+  .back-link:disabled{opacity:0; pointer-events:none;}
+
+  /* intro */
+  .start-btn{
+    width:100%; padding:16px; border-radius:12px; border:none;
+    background: var(--coral); color:#1c0f0a; font-weight:700; font-size:15.5px;
+    letter-spacing:0.02em; cursor:pointer; font-family:"Noto Sans SC",sans-serif;
+    box-shadow: 0 10px 26px rgba(226,132,100,0.28);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .start-btn:hover{ transform: translateY(-2px); box-shadow: 0 14px 30px rgba(226,132,100,0.36);}
+
+  .meta-line{display:flex; gap:18px; margin: 22px 0 0; font-size:12.5px; color:rgba(243,239,228,0.55);}
+  .meta-line span{display:flex; align-items:center; gap:6px;}
+
+  /* result */
+  .result-tag{
+    display:inline-block; padding:6px 14px; border-radius:999px;
+    background: rgba(143,201,180,0.14); border:1px solid rgba(143,201,180,0.4);
+    color: var(--seafoam); font-size:12.5px; letter-spacing:0.14em; margin-bottom:18px;
+  }
+  .result-title{
+    font-family:"Noto Serif SC", serif; font-weight:700; font-size:28px;
+    margin: 0 0 4px; color: var(--parchment); line-height:1.3;
+  }
+  .result-sub{font-size:13.5px; color: var(--coral); margin-bottom:22px; letter-spacing:0.02em;}
+  .result-block{margin-bottom:22px;}
+  .result-block h3{
+    font-family:"Noto Serif SC", serif; font-size:15px; margin:0 0 10px; color:var(--seafoam); font-weight:600;
+  }
+  .result-block p, .result-block li{font-size:14.5px; line-height:1.85; color:rgba(243,239,228,0.85); margin:0 0 8px;}
+  .result-block ul{margin:0; padding-left:20px;}
+
+  .bar-row{display:flex; align-items:center; gap:10px; margin-bottom:10px;}
+  .bar-name{width:64px; font-size:12.5px; color:rgba(243,239,228,0.65); flex-shrink:0;}
+  .bar-track{flex:1; height:8px; border-radius:999px; background:rgba(243,239,228,0.08); overflow:hidden;}
+  .bar-fill{height:100%; border-radius:999px; background: linear-gradient(90deg, var(--seafoam), var(--coral));}
+  .bar-val{width:28px; text-align:right; font-size:12px; color:rgba(243,239,228,0.55);}
+
+  .cta-card{
+    margin-top:8px;
+    background: linear-gradient(135deg, rgba(226,132,100,0.16), rgba(143,201,180,0.10));
+    border:1px solid rgba(226,132,100,0.35);
+    border-radius:16px;
+    padding:22px 20px;
+    text-align:center;
+  }
+  .cta-card .fish{margin-bottom:6px;}
+  .cta-title{font-family:"Noto Serif SC", serif; font-weight:700; font-size:17px; margin:0 0 8px;}
+  .cta-body{font-size:13.5px; line-height:1.75; color:rgba(243,239,228,0.78); margin:0 0 16px;}
+  .cta-code{
+    display:inline-block; background: rgba(243,239,228,0.08); border:1px dashed rgba(226,132,100,0.5);
+    border-radius:10px; padding:10px 20px; font-size:15px; font-weight:700; color: var(--coral);
+    letter-spacing:0.05em; margin-bottom:6px;
+  }
+  .cta-note{font-size:11.5px; color:rgba(243,239,228,0.45);}
+
+  .restart-btn{
+    width:100%; margin-top:16px; padding:13px; border-radius:12px;
+    background:transparent; border:1px solid var(--line); color:rgba(243,239,228,0.7);
+    font-size:13.5px; cursor:pointer; font-family:inherit;
+  }
+
+  .disclaimer{
+    margin-top:26px; font-size:11.5px; line-height:1.7; color:rgba(243,239,228,0.4);
+    border-top:1px solid var(--line); padding-top:16px;
+  }
+
+  .screen{display:none;}
+  .screen.active{display:block; animation: fadeUp .4s ease;}
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(8px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+</style>
+</head>
+<body>
+
+<div class="waves" aria-hidden="true">
+  <svg class="w1" viewBox="0 0 600 40" height="40"><path d="M0 20 Q 25 0 50 20 T 100 20 T 150 20 T 200 20 T 250 20 T 300 20 T 350 20 T 400 20 T 450 20 T 500 20 T 550 20 T 600 20" fill="none" stroke="#8FC9B4" stroke-width="1.5"/></svg>
+  <svg class="w2" viewBox="0 0 600 40" height="40"><path d="M0 20 Q 25 40 50 20 T 100 20 T 150 20 T 200 20 T 250 20 T 300 20 T 350 20 T 400 20 T 450 20 T 500 20 T 550 20 T 600 20" fill="none" stroke="#E28464" stroke-width="1.2"/></svg>
+  <svg class="w3" viewBox="0 0 600 40" height="40"><path d="M0 20 Q 25 0 50 20 T 100 20 T 150 20 T 200 20 T 250 20 T 300 20 T 350 20 T 400 20 T 450 20 T 500 20 T 550 20 T 600 20" fill="none" stroke="#8FC9B4" stroke-width="1"/></svg>
+  <svg class="w4" viewBox="0 0 600 40" height="40"><path d="M0 20 Q 25 40 50 20 T 100 20 T 150 20 T 200 20 T 250 20 T 300 20 T 350 20 T 400 20 T 450 20 T 500 20 T 550 20 T 600 20" fill="none" stroke="#E28464" stroke-width="1"/></svg>
+</div>
+
+<div class="stage">
+  <div class="content">
+
+    <!-- INTRO -->
+    <div class="screen active" id="screen-intro">
+      <div class="fish">🐟</div>
+      <div class="eyebrow">林空鱼 · 心理自测所</div>
+      <h1>你的依恋类型，<br>藏着你所有的爱情模式</h1>
+      <p class="sub">18 道题，3 分钟。看看在亲密关系里，你更靠近安全、焦虑、回避，还是矛盾型依恋 —— 不是给你贴标签，是帮你看懂自己反复受伤的那个循环。</p>
+      <button class="start-btn" onclick="startQuiz()">开始测试 →</button>
+      <div class="meta-line">
+        <span>⏱ 约 3 分钟</span>
+        <span>📝 18 题</span>
+        <span>🔒 仅你可见</span>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="screen" id="screen-quiz">
+      <div class="progress-wrap">
+        <div class="progress-track"></div>
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        <div class="progress-fish" id="progressFish" style="left:0%">🐟</div>
+        <div class="progress-label" id="progressLabel">1 / 18</div>
+      </div>
+      <div class="card">
+        <div class="q-index" id="qIndex">Q1</div>
+        <p class="q-text" id="qText"></p>
+        <div class="options" id="qOptions"></div>
+        <div class="nav-row">
+          <button class="back-link" id="backBtn" onclick="goBack()">← 上一题</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="screen" id="screen-result">
+      <div class="result-tag" id="resultTag">测试结果</div>
+      <h2 class="result-title" id="resultTitle"></h2>
+      <p class="result-sub" id="resultSub"></p>
+
+      <div class="result-block">
+        <h3>你的四维分布</h3>
+        <div id="barChart"></div>
+      </div>
+
+      <div class="result-block">
+        <h3>这意味着什么</h3>
+        <p id="resultDesc"></p>
+      </div>
+
+      <div class="result-block">
+        <h3>你可能会有的感受</h3>
+        <ul id="resultFeel"></ul>
+      </div>
+
+      <div class="result-block">
+        <h3>可以试着做的一件小事</h3>
+        <p id="resultTip"></p>
+      </div>
+
+      <div class="cta-card">
+        <div class="fish">🐟</div>
+        <div class="cta-title">想更深入聊聊你的关系模式？</div>
+        <p class="cta-body">私信发送下方暗号，我会给你发一份更详细的依恋类型解读 + 一对一沟通入口，陪你一点点认识自己。</p>
+        <div class="cta-code">私信「1」</div>
+        <div class="cta-note">成长是一本难读的书，一起把它读懂。</div>
+      </div>
+
+      <button class="restart-btn" onclick="restartQuiz()">重新测一次</button>
+
+      <div class="disclaimer">本测试基于成人依恋理论改编，用于自我认识与娱乐参考，不构成心理诊断。若你正经历较严重的情绪困扰，建议寻求专业心理咨询师或医疗帮助。</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// 4 dimensions: secure(安全) anxious(焦虑) avoidant(回避) fearful(矛盾/恐惧)
+const questions = [
+  {t:"伴侣突然对你冷淡了一天，你的第一反应是？", opts:[
+    {label:"我会直接问ta怎么了，相信我们能聊开", dim:"secure"},
+    {label:"我会开始反复想是不是自己做错了什么", dim:"anxious"},
+    {label:"正好，我也需要点自己的空间", dim:"avoidant"},
+    {label:"既想问又怕问，最后什么都没说，憋着", dim:"fearful"}
+  ]},
+  {t:"在关系里，你最害怕的事是？", opts:[
+    {label:"没有特别害怕的，问题总能解决", dim:"secure"},
+    {label:"被抛弃、被不再爱了", dim:"anxious"},
+    {label:"失去自己的独立空间", dim:"avoidant"},
+    {label:"靠近了会受伤，疏远了又会孤单", dim:"fearful"}
+  ]},
+  {t:"吵架之后，你通常会？", opts:[
+    {label:"冷静下来后主动沟通，把话说清楚", dim:"secure"},
+    {label:"忍不住反复找对方，急着和好", dim:"anxious"},
+    {label:"需要自己待一会儿，不喜欢立刻谈", dim:"avoidant"},
+    {label:"一会儿想找对方，一会儿又想逃开", dim:"fearful"}
+  ]},
+  {t:"你怎么看待“依赖伴侣”这件事？", opts:[
+    {label:"适度依赖很自然，我也乐意被依赖", dim:"secure"},
+    {label:"我很需要ta，有点离不开", dim:"anxious"},
+    {label:"我更习惯自己解决问题，不太想麻烦别人", dim:"avoidant"},
+    {label:"我渴望被依赖，又害怕依赖后被伤害", dim:"fearful"}
+  ]},
+  {t:"伴侣说“我们需要谈谈”，你的感受是？", opts:[
+    {label:"好啊，谈谈挺好的", dim:"secure"},
+    {label:"心一下子提起来，开始紧张", dim:"anxious"},
+    {label:"有点烦，希望不要太严肃", dim:"avoidant"},
+    {label:"既紧张又想逃，脑子一片空白", dim:"fearful"}
+  ]},
+  {t:"对方对你特别好的时候，你会？", opts:[
+    {label:"很自然地享受，也会回应同样的好", dim:"secure"},
+    {label:"开心，但也会担心这份好会不会消失", dim:"anxious"},
+    {label:"有点不自在，反而想拉开点距离", dim:"avoidant"},
+    {label:"感动的同时又忍不住怀疑“是不是有目的”", dim:"fearful"}
+  ]},
+  {t:"你多久会主动联系伴侣？", opts:[
+    {label:"看情况，需要联系就联系，不纠结", dim:"secure"},
+    {label:"很频繁，不联系会一直惦记", dim:"anxious"},
+    {label:"能不联系就不联系，各自忙各自的", dim:"avoidant"},
+    {label:"忽多忽少，取决于当时的情绪", dim:"fearful"}
+  ]},
+  {t:"当伴侣情绪低落时，你会？", opts:[
+    {label:"陪在身边，给ta需要的支持", dim:"secure"},
+    {label:"很焦虑，甚至比ta还紧张", dim:"anxious"},
+    {label:"给点空间，不太知道怎么安慰", dim:"avoidant"},
+    {label:"想靠近又怕说错话，反而更沉默", dim:"fearful"}
+  ]},
+  {t:"你如何形容自己在关系里的状态？", opts:[
+    {label:"总体踏实，信任对方也信任自己", dim:"secure"},
+    {label:"容易患得患失，情绪起伏大", dim:"anxious"},
+    {label:"独立、清醒，但也常被说“太冷”", dim:"avoidant"},
+    {label:"渴望亲密又本能想逃，很矛盾", dim:"fearful"}
+  ]},
+  {t:"想到“永远在一起”这件事，你会？", opts:[
+    {label:"觉得踏实，是件自然的事", dim:"secure"},
+    {label:"渴望，但也常常没安全感", dim:"anxious"},
+    {label:"觉得有点压力，喜欢留有余地", dim:"avoidant"},
+    {label:"既渴望又恐惧，不太敢细想", dim:"fearful"}
+  ]},
+  {t:"伴侣去和朋友聚会，你会？", opts:[
+    {label:"祝ta玩得开心，我也做自己的事", dim:"secure"},
+    {label:"忍不住想ta在干嘛，会不会冷落我", dim:"anxious"},
+    {label:"正好，我也有自己的安排", dim:"avoidant"},
+    {label:"表面说没事，心里其实有点不安", dim:"fearful"}
+  ]},
+  {t:"你更容易在关系里说出这句话：", opts:[
+    {label:"“我们聊聊吧，一起想办法”", dim:"secure"},
+    {label:"“你是不是不爱我了”", dim:"anxious"},
+    {label:"“我没事，你不用管我”", dim:"avoidant"},
+    {label:"“我也不知道自己想要什么”", dim:"fearful"}
+  ]},
+  {t:"关系里出现问题时，你的应对方式更像？", opts:[
+    {label:"正面沟通，解决问题", dim:"secure"},
+    {label:"焦虑地追问、确认", dim:"anxious"},
+    {label:"回避、冷处理，先躲一躲", dim:"avoidant"},
+    {label:"一边靠近一边推开，反复横跳", dim:"fearful"}
+  ]},
+  {t:"你相信“对方会一直爱你”这件事吗？", opts:[
+    {label:"基本相信，也允许关系有起伏", dim:"secure"},
+    {label:"很难完全相信，总需要不断确认", dim:"anxious"},
+    {label:"没太想过，爱不爱不是我关注的重点", dim:"avoidant"},
+    {label:"想信又不敢信，怕相信了会被辜负", dim:"fearful"}
+  ]},
+  {t:"当你需要帮助时，你会？", opts:[
+    {label:"直接开口找信任的人帮忙", dim:"secure"},
+    {label:"暗示、期待对方主动发现", dim:"anxious"},
+    {label:"尽量自己扛，不轻易开口", dim:"avoidant"},
+    {label:"想开口又怕麻烦别人，最后憋着", dim:"fearful"}
+  ]},
+  {t:"你如何看待“独处”这件事？", opts:[
+    {label:"享受独处，也享受陪伴，都挺好", dim:"secure"},
+    {label:"独处久了会不安，更想有人陪", dim:"anxious"},
+    {label:"更偏爱独处，觉得自在", dim:"avoidant"},
+    {label:"独处会孤独，陪伴又会有压力", dim:"fearful"}
+  ]},
+  {t:"如果伴侣提出分手，你的反应更接近？", opts:[
+    {label:"难过，但会理性沟通、面对现实", dim:"secure"},
+    {label:"崩溃，拼命想挽回", dim:"anxious"},
+    {label:"表面平静，把情绪都压下去", dim:"avoidant"},
+    {label:"情绪剧烈波动，一会儿求复合一会儿说算了", dim:"fearful"}
+  ]},
+  {t:"整体来说，过去的感情经历让你？", opts:[
+    {label:"有喜有忧，但没有留下太深的阴影", dim:"secure"},
+    {label:"越来越没安全感，害怕被辜负", dim:"anxious"},
+    {label:"越来越不想依赖别人", dim:"avoidant"},
+    {label:"越来越困惑，不知道自己到底想要什么样的爱", dim:"fearful"}
+  ]}
+];
+
+const dimNames = {secure:"安全型", anxious:"焦虑型", avoidant:"回避型", fearful:"矛盾型"};
+
+const results = {
+  secure: {
+    title:"安全型依恋",
+    sub:"你在关系里，是那个先松开手也不怕的人",
+    desc:"你对亲密和独立都不排斥——需要陪伴时能主动靠近，需要空间时也能坦然表达，不会因为一次冷淡就自我怀疑，也不会因为太亲密就想逃。这不代表你从不受伤，而是你相信关系可以被沟通修复。",
+    feel:["对方情绪不好时，你更容易先去理解而不是先自责或逃避","吵架后你能较快恢复冷静，愿意主动破冰","你允许自己依赖别人，也允许别人依赖你"],
+    tip:"你的安全感是很多人羡慕的资源，试着留意一下，你身边是否有正处在焦虑或回避模式里的人——你的稳定，本身就是一种陪伴。"
+  },
+  anxious: {
+    title:"焦虑型依恋",
+    sub:"你太渴望被爱了，以至于常常忘了先爱自己",
+    desc:"你对关系里的细微变化很敏感——对方一句话说得冷淡一点，你可能就会反复琢磨到深夜。你并不是“作”，而是内心深处一直有一个声音在问：“这次，ta会不会也离开。”",
+    feel:["频繁看手机、反复确认对方的回复","很容易把对方的沉默解读成“不爱了”","关系稳定时也很难真正放松下来"],
+    tip:"下次想反复确认“你还爱我吗”之前，先问自己一个问题：这份不安，是这段关系真的出了问题，还是我旧有的恐惧又被触发了？把这两者分开，是焦虑型最重要的一步。"
+  },
+  avoidant: {
+    title:"回避型依恋",
+    sub:"你把“我不需要”练得太熟练，熟练到自己都信了",
+    desc:"你很独立，遇事习惯自己扛，很少主动求助或撒娇。太亲密的关系会让你隐隐不安，于是你常常在关系升温的时候，下意识往后退一步——不是不爱，而是“靠近”这件事，对你来说太陌生了。",
+    feel:["对方情绪激动时，你会想先冷静，甚至想暂时消失", "被追问“我们的关系”时会本能地想岔开话题","独处让你感到安全，亲密有时反而让你有压力"],
+    tip:"试着在关系变得重要的时刻，练习说一句“我现在有点不知道怎么回应，但我在”，而不是直接沉默或转身离开——让对方知道你没走，只是需要一点时间。"
+  },
+  fearful: {
+    title:"矛盾型依恋（恐惧-回避）",
+    sub:"你最想要的和最害怕的，是同一件事",
+    desc:"你渴望被深深爱着，又害怕靠得太近会再次受伤，所以常常在“靠近”和“逃开”之间反复横跳，连自己都觉得困惑。这种撕扯往往和早年的关系经验有关——曾经的爱里可能夹杂着不确定，让你学会了对亲密既渴望又戒备。",
+    feel:["对方越好，你反而越会怀疑“是不是有什么问题”","很容易在“想靠近”和“想逃开”之间反复横跳","很难真正放松地“被爱”，总觉得需要提防"],
+    tip:"你的矛盾不是缺陷，而是曾经的自我保护机制。可以试着找一个安全的人（或专业的人），慢慢练习“允许自己被好好对待”这件事——这通常需要时间，不用急。"
+  }
+};
+
+let current = 0;
+let answers = [];
+let scores = {secure:0, anxious:0, avoidant:0, fearful:0};
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function startQuiz(){
+  current = 0;
+  answers = [];
+  scores = {secure:0, anxious:0, avoidant:0, fearful:0};
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = questions[current];
+  document.getElementById('qIndex').textContent = 'Q' + (current+1);
+  document.getElementById('qText').textContent = q.t;
+  const pct = (current) / questions.length * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressFish').style.left = pct + '%';
+  document.getElementById('progressLabel').textContent = (current+1) + ' / ' + questions.length;
+  document.getElementById('backBtn').disabled = current === 0;
+
+  const optWrap = document.getElementById('qOptions');
+  optWrap.innerHTML = '';
+  q.opts.forEach((o, idx)=>{
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.textContent = o.label;
+    btn.onclick = ()=> selectOption(idx);
+    optWrap.appendChild(btn);
+  });
+}
+
+function selectOption(idx){
+  const q = questions[current];
+  answers[current] = idx;
+  scores[q.opts[idx].dim] += 1;
+  if(current < questions.length - 1){
+    current += 1;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function goBack(){
+  if(current === 0) return;
+  const q = questions[current];
+  if(answers[current] !== undefined){
+    scores[q.opts[answers[current]].dim] -= 1;
+  }
+  current -= 1;
+  renderQuestion();
+}
+
+function finishQuiz(){
+  const dims = Object.keys(scores);
+  dims.sort((a,b)=> scores[b]-scores[a]);
+  const top = dims[0];
+  const r = results[top];
+
+  document.getElementById('resultTag').textContent = '测试结果 · ' + dimNames[top];
+  document.getElementById('resultTitle').textContent = r.title;
+  document.getElementById('resultSub').textContent = r.sub;
+  document.getElementById('resultDesc').textContent = r.desc;
+
+  const feelList = document.getElementById('resultFeel');
+  feelList.innerHTML = '';
+  r.feel.forEach(f=>{
+    const li = document.createElement('li');
+    li.textContent = f;
+    feelList.appendChild(li);
+  });
+
+  document.getElementById('resultTip').textContent = r.tip;
+
+  const total = questions.length;
+  const barWrap = document.getElementById('barChart');
+  barWrap.innerHTML = '';
+  dims.forEach(d=>{
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    const pct = Math.round(scores[d] / total * 100);
+    row.innerHTML = `
+      <div class="bar-name">${dimNames[d]}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+      <div class="bar-val">${scores[d]}</div>
+    `;
+    barWrap.appendChild(row);
+  });
+
+  showScreen('screen-result');
+}
+
+function restartQuiz(){
+  startQuiz();
+}
+</script>
+
+</body>
+</html>
